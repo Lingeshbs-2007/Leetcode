@@ -1,0 +1,23 @@
+// Last updated: 12/22/2026, 5:53:10 AM
+1class Solution {
+2    public int numSubarraysWithSum(int[] nums, int goal) {
+3        return atMost(nums,goal) - atMost(nums,goal-1);
+4    }
+5        public int atMost(int[] nums ,int goal){
+6            if( goal < 0)
+7                return 0;
+8            int left = 0;
+9            int sum = 0;
+10            int count = 0;
+11            for(int right = 0 ; right < nums.length ; right ++){
+12                 sum += nums[right];
+13                 while( sum > goal){
+14                    sum -= nums[left];
+15                    left++;
+16                 }
+17                count += right-left+1;
+18            }
+19            return count;
+20        }
+21}  
+22
